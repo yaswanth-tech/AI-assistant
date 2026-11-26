@@ -23,46 +23,110 @@ import {
   Smartphone,
   Eye,
   Crosshair,
-  Film
+  Film,
+  FastForward,
+  Tv
 } from 'lucide-react';
 
 // ============================================================================
-// 8 AUTHENTIC WOXSEN UNIVERSITY LOCATIONS WITH 3D SPHERICAL HOTSPOTS (YAW, PITCH)
+// 10 COMPLETE STOPS IN EXACT CHRONOLOGICAL ORDER OF THE OFFICIAL FPV DRONE TOUR
+// (https://www.youtube.com/watch?v=rt-t2BOYGJM)
 // ============================================================================
-const TOUR_LOCATIONS = {
+const TOUR_STOPS = {
+  entrance: {
+    id: 'entrance',
+    order: 1,
+    name: 'Grand Campus Entrance Arch',
+    subtitle: 'Main Highway Gateway & Security Portal',
+    timestamp: '0:06',
+    videoSec: 6,
+    category: 'Campus Gateway',
+    image: '/resources/drone_tour/drone-entrance.jpg',
+    gps: '17.6550, 77.9215',
+    area: 'Landmark Monumental Arch',
+    capacity: '24/7 Monitored Access',
+    initialYaw: 0,
+    initialPitch: -2,
+    description:
+      'The iconic monumental entrance of Woxsen University welcoming students into the 200-acre residential eco-campus. Features biometric visitor screening, 24/7 security surveillance, and shuttle pickup points connecting directly to Hyderabad.',
+    highlights: [
+      '24/7 Biometric Monitored Security',
+      'EV Campus Shuttle Terminal',
+      'Lush Landscaped Entry Plaza',
+      'Direct Access to State Highway'
+    ],
+    hotspots: [
+      { id: 'boulevard', label: 'Boulevard & Central Avenue ➜', yaw: 5, pitch: -2, target: 'boulevard' },
+      { id: 'library', label: 'Vithal Gandhi Central Library', yaw: 45, pitch: 0, target: 'library' }
+    ],
+    mapCoord: { x: 30, y: 15 }
+  },
+  boulevard: {
+    id: 'boulevard',
+    order: 2,
+    name: 'Central Boulevard & Avenue',
+    subtitle: 'Tree-Lined 200-Acre Pedestrian Esplanade',
+    timestamp: '0:24',
+    videoSec: 24,
+    category: 'Campus Architecture',
+    image: '/resources/drone_tour/drone-boulevard.jpg',
+    gps: '17.6545, 77.9218',
+    area: '200-Acre Eco-Corridor',
+    capacity: 'Pedestrian & EV Only',
+    initialYaw: 10,
+    initialPitch: -3,
+    description:
+      'The central arterial avenue of Woxsen University, shaded by lush foliage, modern pergolas, and solar-powered lighting columns. Designed strictly for pedestrians, zero-emission golf carts, and student bicycles.',
+    highlights: [
+      'Zero-Emission Campus Mobility',
+      'Solar-Powered LED Walkways',
+      'Student Bicycle Lending Stations',
+      'Scenic Architectural Sightlines'
+    ],
+    hotspots: [
+      { id: 'library', label: 'Vithal Gandhi Central Library ➜', yaw: 12, pitch: -2, target: 'library' },
+      { id: 'entrance', label: 'Main Entrance Arch', yaw: 180, pitch: 0, target: 'entrance' }
+    ],
+    mapCoord: { x: 38, y: 26 }
+  },
   library: {
     id: 'library',
+    order: 3,
     name: 'Vithal Gandhi Central Library',
-    tagline: '70,000+ sq. ft. Knowledge & Research Sanctum',
+    subtitle: '70,000+ sq. ft. Multi-Level Knowledge Sanctum',
+    timestamp: '0:48',
+    videoSec: 48,
     category: 'Academics & Research',
-    image: '/resources/woxsen-library.webp',
+    image: '/resources/drone_tour/drone-library.jpg',
     gps: '17.6538, 77.9220',
     area: '70,000+ sq. ft.',
     capacity: '1,200+ Readers',
     initialYaw: 0,
     initialPitch: 0,
     description:
-      'One of India\'s largest academic libraries, the Vithal Gandhi Centre is an architectural landmark spanning over 70,000 sq. ft. Fully automated with RFID kiosks and self-checkout stations, it houses over 30,000 print volumes and provides digital access to 2+ million e-books, journals, and Bloomberg databases.',
+      'One of India\'s largest academic libraries, the Vithal Gandhi Centre is an architectural masterpiece spanning over 70,000 sq. ft. Fully automated with RFID kiosks and self-checkout stations, it houses over 30,000 print volumes and digital access to 2+ million e-books, journals, and databases.',
     highlights: [
       'RFID Automated Self-Checkout',
       '2M+ Digital E-Resources & Journals',
-      'Quiet Reading Lounges & Study Pods',
-      'Collaborative Brainstorming Arenas'
+      'Quiet Reading Lounges & Pods',
+      'Collaborative Discussion Pods'
     ],
-    // 3D Spherical Hotspots in Yaw & Pitch angles (-180 to +180 deg)
     hotspots: [
-      { id: 'bloomberg', label: 'Bloomberg Finance Lab', yaw: 48, pitch: -4, target: 'bloomberg' },
+      { id: 'bloomberg', label: 'Bloomberg Finance Lab ➜', yaw: 45, pitch: -3, target: 'bloomberg' },
       { id: 'classrooms', label: 'Executive Classrooms', yaw: -65, pitch: -2, target: 'classrooms' },
-      { id: 'tradetower', label: 'Trade Tower Incubator', yaw: 135, pitch: 3, target: 'tradetower' }
+      { id: 'boulevard', label: 'Central Boulevard', yaw: -160, pitch: 0, target: 'boulevard' }
     ],
     mapCoord: { x: 48, y: 38 }
   },
   bloomberg: {
     id: 'bloomberg',
+    order: 4,
     name: 'Bloomberg Finance Lab',
-    tagline: 'South Asia\'s Premier Live Financial Trading Simulation',
+    subtitle: 'South Asia\'s Premier Live Financial Simulation Center',
+    timestamp: '1:14',
+    videoSec: 74,
     category: 'FinTech & Analytics',
-    image: '/resources/woxsen-bloomberg.webp',
+    image: '/resources/drone_tour/drone-bloomberg.jpg',
     gps: '17.6532, 77.9228',
     area: '3,500 sq. ft.',
     capacity: '20 Bloomberg Terminals',
@@ -77,22 +141,25 @@ const TOUR_LOCATIONS = {
       'Student Investment Fund Analytics'
     ],
     hotspots: [
-      { id: 'library', label: 'Central Library', yaw: -50, pitch: -3, target: 'library' },
-      { id: 'tradetower', label: 'Trade Tower Incubator', yaw: 75, pitch: -1, target: 'tradetower' },
-      { id: 'classrooms', label: 'Executive Classrooms', yaw: -140, pitch: 0, target: 'classrooms' }
+      { id: 'robotics', label: 'AI & Robotics Studio ➜', yaw: 60, pitch: -1, target: 'robotics' },
+      { id: 'library', label: 'Central Library', yaw: -60, pitch: -2, target: 'library' },
+      { id: 'tradetower', label: 'Trade Tower Incubator', yaw: 135, pitch: 0, target: 'tradetower' }
     ],
     mapCoord: { x: 58, y: 44 }
   },
   robotics: {
     id: 'robotics',
+    order: 5,
     name: 'AI & Robotics Studio',
-    tagline: 'Industry 4.0 Prototyping & Autonomous Systems',
+    subtitle: 'Industry 4.0 Autonomous Systems & Cobotics Lab',
+    timestamp: '1:36',
+    videoSec: 96,
     category: 'Technology & Engineering',
-    image: '/resources/woxsen-robotics.webp',
+    image: '/resources/drone_tour/drone-robotics.jpg',
     gps: '17.6542, 77.9231',
     area: '8,000 sq. ft.',
     capacity: '60 Engineering Researchers',
-    initialYaw: -20,
+    initialYaw: -15,
     initialPitch: 0,
     description:
       'A cutting-edge research studio fitted with humanoid robots, industrial robotic arms, high-precision SLA/FDM 3D printers, computer vision testing tracks, and AR/VR immersive headsets for hands-on artificial intelligence and robotics experimentation.',
@@ -103,49 +170,26 @@ const TOUR_LOCATIONS = {
       'NVIDIA GPU Compute Clusters'
     ],
     hotspots: [
-      { id: 'classrooms', label: 'Executive Classrooms', yaw: -70, pitch: -2, target: 'classrooms' },
-      { id: 'sports', label: 'The League Arena', yaw: 85, pitch: -4, target: 'sports' },
-      { id: 'tradetower', label: 'Trade Tower Incubator', yaw: 160, pitch: 2, target: 'tradetower' }
+      { id: 'classrooms', label: 'Executive Classrooms ➜', yaw: -75, pitch: -2, target: 'classrooms' },
+      { id: 'sports', label: 'The League Arena', yaw: 80, pitch: -4, target: 'sports' },
+      { id: 'bloomberg', label: 'Bloomberg Finance Lab', yaw: -145, pitch: 0, target: 'bloomberg' }
     ],
     mapCoord: { x: 62, y: 32 }
   },
-  sports: {
-    id: 'sports',
-    name: 'The League Sports Arena',
-    tagline: '60-Acre Olympic-Standard Sports Infrastructure',
-    category: 'Sports & Wellness',
-    image: '/resources/woxsen-sports.webp',
-    gps: '17.6515, 77.9210',
-    area: '60 Acres',
-    capacity: 'Olympic Standards',
-    initialYaw: 30,
-    initialPitch: -5,
-    description:
-      'A world-class sports complex featuring an ICC-standard cricket ground with day-night floodlights, FIFA-standard football pitch, 8 synthetic tennis courts, an Olympic-size swimming pool, and indoor arenas for badminton, squash, and basketball.',
-    highlights: [
-      'ICC-Standard Cricket Ground',
-      'FIFA-Standard Football Turf',
-      '8 ITF Synthetic Tennis Courts',
-      'Olympic-Size Swimming Pool'
-    ],
-    hotspots: [
-      { id: 'housing', label: 'Student Residences', yaw: -60, pitch: 0, target: 'housing' },
-      { id: 'dining', label: 'Multi-Cuisine Dining', yaw: 70, pitch: -3, target: 'dining' },
-      { id: 'robotics', label: 'AI & Robotics Studio', yaw: 140, pitch: 2, target: 'robotics' }
-    ],
-    mapCoord: { x: 32, y: 72 }
-  },
   classrooms: {
     id: 'classrooms',
+    order: 6,
     name: 'Executive Case-Study Classrooms',
-    tagline: 'Harvard-Style Tiered Horseshoe Lecture Amphitheatres',
+    subtitle: 'Harvard & Babson-Style Tiered Horseshoe Lecture Halls',
+    timestamp: '1:58',
+    videoSec: 118,
     category: 'Learning Spaces',
-    image: '/resources/woxsen-classrooms.webp',
+    image: '/resources/drone_tour/drone-classrooms.jpg',
     gps: '17.6530, 77.9218',
     area: '2,200 sq. ft. per hall',
     capacity: '80 Students per Hall',
     initialYaw: 0,
-    initialPitch: -6,
+    initialPitch: -5,
     description:
       'Amphitheatre-style tiered classrooms modeled after Harvard and Babson pedagogical formats. Engineered for acoustic clarity with dual laser projection, digital smartboards, and hybrid tele-presence microphones for global guest lectures.',
     highlights: [
@@ -155,18 +199,50 @@ const TOUR_LOCATIONS = {
       'Ergonomic Swivel Executive Desks'
     ],
     hotspots: [
-      { id: 'library', label: 'Central Library', yaw: -55, pitch: -2, target: 'library' },
-      { id: 'robotics', label: 'AI & Robotics Studio', yaw: 65, pitch: -1, target: 'robotics' },
-      { id: 'bloomberg', label: 'Bloomberg Finance Lab', yaw: 125, pitch: 0, target: 'bloomberg' }
+      { id: 'sports', label: 'The League Sports Arena ➜', yaw: 85, pitch: -3, target: 'sports' },
+      { id: 'library', label: 'Central Library', yaw: -50, pitch: -2, target: 'library' },
+      { id: 'robotics', label: 'AI & Robotics Studio', yaw: 50, pitch: -1, target: 'robotics' }
     ],
     mapCoord: { x: 42, y: 42 }
   },
-  housing: {
-    id: 'housing',
-    name: 'Student Residences & Hostels',
-    tagline: 'Fully Air-Conditioned Residential Suites & Community Living',
+  sports: {
+    id: 'sports',
+    order: 7,
+    name: 'The League Sports Arena & Olympic Pool',
+    subtitle: '60-Acre Olympic-Standard Sports Infrastructure',
+    timestamp: '2:22',
+    videoSec: 142,
+    category: 'Sports & Wellness',
+    image: '/resources/drone_tour/drone-sports.jpg',
+    gps: '17.6515, 77.9210',
+    area: '60 Acres',
+    capacity: 'Olympic Standards',
+    initialYaw: 25,
+    initialPitch: -6,
+    description:
+      'A world-class sports complex featuring an ICC-standard cricket ground with day-night floodlights, FIFA-standard football pitch, 8 synthetic tennis courts, an Olympic-size swimming pool, and indoor arenas for badminton, squash, and basketball.',
+    highlights: [
+      'ICC-Standard Cricket Ground',
+      'FIFA-Standard Football Turf',
+      '8 ITF Synthetic Tennis Courts',
+      'Olympic-Size Swimming Pool'
+    ],
+    hotspots: [
+      { id: 'hostels', label: 'Student Residences & Hostels ➜', yaw: 65, pitch: -2, target: 'hostels' },
+      { id: 'dining', label: 'Multi-Cuisine Dining', yaw: 110, pitch: -3, target: 'dining' },
+      { id: 'classrooms', label: 'Executive Classrooms', yaw: -80, pitch: 0, target: 'classrooms' }
+    ],
+    mapCoord: { x: 32, y: 72 }
+  },
+  hostels: {
+    id: 'hostels',
+    order: 8,
+    name: 'Student Residences & Hostel Quads',
+    subtitle: 'Fully Air-Conditioned En-Suite Living Suites',
+    timestamp: '2:48',
+    videoSec: 168,
     category: 'Campus Living',
-    image: '/resources/woxsen-housing.webp',
+    image: '/resources/drone_tour/drone-hostels.jpg',
     gps: '17.6520, 77.9240',
     area: '10+ Residential Blocks',
     capacity: '3,000+ Students',
@@ -181,20 +257,24 @@ const TOUR_LOCATIONS = {
       'Common Lounges & Indoor Games'
     ],
     hotspots: [
-      { id: 'dining', label: 'Multi-Cuisine Dining', yaw: -50, pitch: -3, target: 'dining' },
-      { id: 'sports', label: 'The League Arena', yaw: 75, pitch: -2, target: 'sports' }
+      { id: 'dining', label: 'Multi-Cuisine Food Court ➜', yaw: -45, pitch: -2, target: 'dining' },
+      { id: 'sports', label: 'The League Arena', yaw: -125, pitch: -1, target: 'sports' },
+      { id: 'tradetower', label: 'Trade Tower Incubator', yaw: 50, pitch: 0, target: 'tradetower' }
     ],
     mapCoord: { x: 70, y: 64 }
   },
   dining: {
     id: 'dining',
-    name: 'Multi-Cuisine Dining & Cafeteria',
-    tagline: 'Dietitian-Curated Multi-Cuisine Food Court',
+    order: 9,
+    name: 'Multi-Cuisine Dining Pavilions',
+    subtitle: 'Dietitian-Curated Multi-Level Culinary Food Court',
+    timestamp: '3:06',
+    videoSec: 186,
     category: 'Dining & Social',
-    image: '/resources/woxsen-dining.webp',
+    image: '/resources/drone_tour/drone-dining.jpg',
     gps: '17.6528, 77.9235',
     area: '25,000 sq. ft.',
-    capacity: '1,500 Diners',
+    capacity: '1,500 Diners Simultaneously',
     initialYaw: -10,
     initialPitch: -4,
     description:
@@ -206,18 +286,21 @@ const TOUR_LOCATIONS = {
       'Spacious Outdoor Patio Seating'
     ],
     hotspots: [
-      { id: 'housing', label: 'Student Residences', yaw: -60, pitch: 0, target: 'housing' },
-      { id: 'library', label: 'Central Library', yaw: 70, pitch: -1, target: 'library' },
-      { id: 'sports', label: 'The League Arena', yaw: -150, pitch: -3, target: 'sports' }
+      { id: 'tradetower', label: 'Trade Tower Startup Incubator ➜', yaw: -60, pitch: 0, target: 'tradetower' },
+      { id: 'hostels', label: 'Student Residences', yaw: 50, pitch: -1, target: 'hostels' },
+      { id: 'library', label: 'Central Library', yaw: -140, pitch: -2, target: 'library' }
     ],
     mapCoord: { x: 60, y: 58 }
   },
   tradetower: {
     id: 'tradetower',
+    order: 10,
     name: 'Trade Tower Startup Incubator',
-    tagline: 'Venture Acceleration & Seed Capital Catalyst',
+    subtitle: 'Venture Acceleration & Seed Capital Catalyst',
+    timestamp: '3:16',
+    videoSec: 196,
     category: 'Entrepreneurship',
-    image: '/resources/woxsen-tradetower.webp',
+    image: '/resources/drone_tour/drone-tradetower.jpg',
     gps: '17.6540, 77.9225',
     area: '15,000 sq. ft.',
     capacity: '40+ Startups Incubated',
@@ -226,39 +309,47 @@ const TOUR_LOCATIONS = {
     description:
       'Woxsen\'s premier startup incubator fostering innovative student and alumni ventures. Provides dedicated co-working hubs, legal and patent filing mentorship, angel investment demo days, and seed funding support.',
     highlights: [
-      'Seed Capital Grants for Student Ventures',
+      '₹1 Crore Seed Capital Grants',
       'IP & Patent Advisory Clinic',
       'Angel Investor Pitch Days',
       'Co-Working Pods & Meeting Rooms'
     ],
     hotspots: [
-      { id: 'bloomberg', label: 'Bloomberg Finance Lab', yaw: -45, pitch: -2, target: 'bloomberg' },
-      { id: 'robotics', label: 'AI & Robotics Studio', yaw: 60, pitch: 0, target: 'robotics' },
-      { id: 'library', label: 'Central Library', yaw: -130, pitch: -1, target: 'library' }
+      { id: 'entrance', label: 'Return to Main Entrance Arch ➜', yaw: -150, pitch: 0, target: 'entrance' },
+      { id: 'bloomberg', label: 'Bloomberg Finance Lab', yaw: -50, pitch: -2, target: 'bloomberg' },
+      { id: 'robotics', label: 'AI & Robotics Studio', yaw: 55, pitch: -1, target: 'robotics' }
     ],
     mapCoord: { x: 50, y: 26 }
   }
 };
 
-export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'library' }) {
+export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'entrance' }) {
   if (!isOpen) return null;
 
-  const [currentId, setCurrentId] = useState(initialLocation in TOUR_LOCATIONS ? initialLocation : 'library');
+  const locationKeys = Object.keys(TOUR_STOPS);
+  const [currentId, setCurrentId] = useState(initialLocation in TOUR_STOPS ? initialLocation : 'entrance');
   const [isAutoRotate, setIsAutoRotate] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showInfo, setShowInfo] = useState(true);
   const [showMiniMap, setShowMiniMap] = useState(true);
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [gyroEnabled, setGyroEnabled] = useState(false);
-  const [currentHeading, setCurrentHeading] = useState(0); // 0-360 degrees
-  const [currentPitch, setCurrentPitch] = useState(0); // -85 to +85 degrees
-  const [currentFov, setCurrentFov] = useState(75);
+  const [currentHeading, setCurrentHeading] = useState(0);
+  const [currentPitch, setCurrentPitch] = useState(0);
   const [projectedHotspots, setProjectedHotspots] = useState([]);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const [showDroneVideo, setShowDroneVideo] = useState(false);
+
+  // Guided Flythrough Auto-Tour Mode (Continuous flight through all 10 stops)
+  const [isGuidedFlight, setIsGuidedFlight] = useState(false);
+  const [flightTimeRemaining, setFlightTimeRemaining] = useState(10); // seconds per stop
+
+  // Video PiP Player Mode
+  const [showDronePiP, setShowDronePiP] = useState(false);
+  const [showFullTheatreVideo, setShowFullTheatreVideo] = useState(false);
 
   const containerRef = useRef(null);
   const canvasMountRef = useRef(null);
+  const guidedFlightTimerRef = useRef(null);
 
   // Three.js internal references
   const threeRef = useRef({
@@ -284,11 +375,10 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
     reqId: null
   });
 
-  const loc = TOUR_LOCATIONS[currentId] || TOUR_LOCATIONS.library;
-  const locationKeys = Object.keys(TOUR_LOCATIONS);
+  const loc = TOUR_STOPS[currentId] || TOUR_STOPS.entrance;
   const currentIndex = locationKeys.indexOf(currentId);
 
-  // Synthesize gentle spatial chime when switching rooms
+  // Gentle spatial arrival chime
   const playRoomArrivalChime = useCallback(() => {
     if (!audioEnabled || typeof window === 'undefined') return;
     try {
@@ -310,10 +400,36 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
       gain.connect(ctx.destination);
       osc.start();
       osc.stop(ctx.currentTime + 0.75);
-    } catch (e) {
-      // AudioContext might be blocked until user gesture
-    }
+    } catch (e) {}
   }, [audioEnabled]);
+
+  // ============================================================================
+  // GUIDED FLYTHROUGH AUTO-TOUR TIMER (AUTOMATIC FLIGHT ACROSS ALL 10 STOPS)
+  // ============================================================================
+  useEffect(() => {
+    if (!isGuidedFlight) {
+      if (guidedFlightTimerRef.current) clearInterval(guidedFlightTimerRef.current);
+      return;
+    }
+
+    setFlightTimeRemaining(10);
+
+    guidedFlightTimerRef.current = setInterval(() => {
+      setFlightTimeRemaining((prev) => {
+        if (prev <= 1) {
+          // Fly to next stop in flight route
+          const nextIdx = (currentIndex + 1) % locationKeys.length;
+          handleSwitchLocation(locationKeys[nextIdx]);
+          return 10;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => {
+      if (guidedFlightTimerRef.current) clearInterval(guidedFlightTimerRef.current);
+    };
+  }, [isGuidedFlight, currentId]);
 
   // ============================================================================
   // THREE.JS SPHERICAL PANORAMA ENGINE INITIALIZATION
@@ -324,14 +440,12 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
     const width = canvasMountRef.current.clientWidth || window.innerWidth;
     const height = canvasMountRef.current.clientHeight || window.innerHeight;
 
-    // 1. Scene & Camera
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x05070f);
 
     const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 2000);
     camera.target = new THREE.Vector3(0, 0, 0);
 
-    // 2. WebGL Renderer
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
       alpha: false,
@@ -341,18 +455,15 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
     renderer.setSize(width, height);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-    // Clean previous canvases if any
     while (canvasMountRef.current.firstChild) {
       canvasMountRef.current.removeChild(canvasMountRef.current.firstChild);
     }
     canvasMountRef.current.appendChild(renderer.domElement);
 
-    // 3. Texture Loader
     const textureLoader = new THREE.TextureLoader();
 
-    // 4. Inverted Panoramic Sphere Geometry
+    // Inverted Panoramic Sphere Geometry
     const sphereGeometry = new THREE.SphereGeometry(500, 60, 40);
-    // Invert geometry on the X axis so face normals point inward towards camera
     sphereGeometry.scale(-1, 1, 1);
 
     const sphereMaterial = new THREE.MeshBasicMaterial({
@@ -363,8 +474,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
     const sphereMesh = new THREE.Mesh(sphereGeometry, sphereMaterial);
     scene.add(sphereMesh);
 
-    // 5. Official Woxsen Nadir Ground Patch (Looking Straight Down)
-    // In professional virtual tours, a circular branded logo covers the tripod floor at -90 deg pitch
+    // Official Woxsen Nadir Ground Seal (-90 deg floor patch)
     const nadirTexture = textureLoader.load('/resources/logo_without.png');
     nadirTexture.colorSpace = THREE.SRGBColorSpace;
     const nadirGeometry = new THREE.CircleGeometry(110, 32);
@@ -379,7 +489,6 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
     nadirMesh.rotation.x = -Math.PI / 2;
     scene.add(nadirMesh);
 
-    // 6. Store in ref
     const t = threeRef.current;
     t.scene = scene;
     t.camera = camera;
@@ -393,25 +502,16 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
     t.targetLat = t.lat;
     t.targetFov = 75;
 
-    // 7. Load Initial Texture
     loadSphereTexture(loc.image);
-
-    // 8. Animation & Render Loop
-    let lastTime = performance.now();
 
     const animate = () => {
       t.reqId = requestAnimationFrame(animate);
 
-      const now = performance.now();
-      const delta = (now - lastTime) / 1000;
-      lastTime = now;
-
-      // Auto-rotation when user is not dragging
-      if (isAutoRotate && !t.isUserInteracting) {
-        t.targetLon += 0.08;
+      // Auto-rotation when not interacting
+      if ((isAutoRotate || isGuidedFlight) && !t.isUserInteracting) {
+        t.targetLon += isGuidedFlight ? 0.16 : 0.08;
       }
 
-      // Smooth damping / interpolation towards target angles
       if (!t.isUserInteracting) {
         t.targetLon += t.velLon;
         t.targetLat += t.velLat;
@@ -419,18 +519,14 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
         t.velLat *= 0.92;
       }
 
-      // Clamp pitch to prevent pole inversion (-85° to +85°)
       t.targetLat = Math.max(-85, Math.min(85, t.targetLat));
 
-      // Continuous wrap on longitude (0° to 360°)
       t.lon += (t.targetLon - t.lon) * 0.12;
       t.lat += (t.targetLat - t.lat) * 0.12;
 
-      // Smooth FOV interpolation
       camera.fov += (t.targetFov - camera.fov) * 0.12;
       camera.updateProjectionMatrix();
 
-      // Convert spherical coordinates (lon, lat) to 3D Cartesian coordinates
       const phi = THREE.MathUtils.degToRad(90 - t.lat);
       const theta = THREE.MathUtils.degToRad(t.lon);
 
@@ -439,22 +535,17 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
       camera.target.z = 500 * Math.sin(phi) * Math.sin(theta);
       camera.lookAt(camera.target);
 
-      // Render 3D Scene
       renderer.render(scene, camera);
 
-      // Update UI Telemetry (Heading, Pitch, FOV)
       const normalizedLon = Math.round(((t.lon % 360) + 360) % 360);
       setCurrentHeading(normalizedLon);
       setCurrentPitch(Math.round(t.lat));
-      setCurrentFov(Math.round(camera.fov));
 
-      // Project 3D Hotspots into 2D Screen Space
       projectHotspots();
     };
 
     animate();
 
-    // 9. Resize Listener
     const handleResize = () => {
       if (!canvasMountRef.current) return;
       const w = canvasMountRef.current.clientWidth;
@@ -466,7 +557,6 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
 
     window.addEventListener('resize', handleResize);
 
-    // Cleanup
     return () => {
       window.removeEventListener('resize', handleResize);
       if (t.reqId) cancelAnimationFrame(t.reqId);
@@ -481,9 +571,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
     };
   }, []);
 
-  // ============================================================================
-  // LOAD & SWAP SPHERE TEXTURE (EQUIRECTANGULAR / HIGH-RES CYLINDRICAL WRAP)
-  // ============================================================================
+  // Load and cache textures
   const loadSphereTexture = (url) => {
     const t = threeRef.current;
     if (!t.sphereMesh || !t.textureLoader) return;
@@ -513,21 +601,17 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
         playRoomArrivalChime();
       },
       undefined,
-      (err) => {
-        console.warn('Sphere texture load failed, retrying fallback:', err);
-        setIsTransitioning(false);
-      }
+      () => setIsTransitioning(false)
     );
   };
 
-  // Switch location handler with smooth 3D camera warp
+  // Switch location with forward zoom warp
   const handleSwitchLocation = (targetId) => {
-    if (targetId === currentId || !(targetId in TOUR_LOCATIONS)) return;
+    if (targetId === currentId || !(targetId in TOUR_STOPS)) return;
 
-    const nextLoc = TOUR_LOCATIONS[targetId];
+    const nextLoc = TOUR_STOPS[targetId];
     const t = threeRef.current;
 
-    // Smooth transition: zoom slightly forward, swap image, settle
     setIsTransitioning(true);
     t.targetFov = Math.max(45, t.targetFov - 15);
 
@@ -540,9 +624,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
     }, 250);
   };
 
-  // ============================================================================
-  // PROJECT 3D SPHERICAL HOTSPOTS INTO 2D SCREEN PIXELS
-  // ============================================================================
+  // Project 3D Hotspots into 2D Screen Space
   const projectHotspots = () => {
     const t = threeRef.current;
     if (!t.camera || !canvasMountRef.current || !loc.hotspots) return;
@@ -552,7 +634,6 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
 
     const projected = loc.hotspots
       .map((hs) => {
-        // Spherical coordinates to 3D point
         const phi = THREE.MathUtils.degToRad(90 - hs.pitch);
         const theta = THREE.MathUtils.degToRad(hs.yaw);
 
@@ -562,34 +643,22 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
           480 * Math.sin(phi) * Math.sin(theta)
         );
 
-        // Project 3D vector to camera view
         v.project(t.camera);
-
-        // If behind camera (v.z > 1), do not render
         if (v.z > 1) return null;
 
         const x = (v.x * 0.5 + 0.5) * w;
         const y = (-(v.y * 0.5) + 0.5) * h;
 
-        return {
-          ...hs,
-          screenX: x,
-          screenY: y,
-          visible: true
-        };
+        return { ...hs, screenX: x, screenY: y };
       })
       .filter(Boolean);
 
     setProjectedHotspots(projected);
   };
 
-  // ============================================================================
-  // MOUSE & TOUCH 360 PANNING HANDLERS (RIGHT, LEFT, UP, DOWN)
-  // ============================================================================
+  // Drag and touch navigation handlers
   const handlePointerDown = (e) => {
-    // Only primary button
     if (e.button !== undefined && e.button !== 0) return;
-
     const t = threeRef.current;
     t.isUserInteracting = true;
 
@@ -611,80 +680,52 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
     const clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
     const clientY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
 
-    const dx = clientX - t.onPointerDownPointerX;
-    const dy = clientY - t.onPointerDownPointerY;
-
-    // Scale factor adjusted by current FOV (more precise when zoomed in)
     const factor = (t.camera ? t.camera.fov / 75 : 1) * 0.18;
-
     const newLon = (t.onPointerDownPointerX - clientX) * factor + t.onPointerDownLon;
     const newLat = (clientY - t.onPointerDownPointerY) * factor + t.onPointerDownLat;
 
     t.velLon = (newLon - t.targetLon) * 0.4;
     t.velLat = (newLat - t.targetLat) * 0.4;
-
     t.targetLon = newLon;
     t.targetLat = newLat;
   };
 
   const handlePointerUp = () => {
-    const t = threeRef.current;
-    t.isUserInteracting = false;
+    threeRef.current.isUserInteracting = false;
   };
 
-  // Mouse Wheel Optical FOV Zoom
   const handleWheel = (e) => {
     e.preventDefault();
     const t = threeRef.current;
-    const zoomDelta = e.deltaY * 0.05;
-    t.targetFov = Math.max(35, Math.min(95, t.targetFov + zoomDelta));
+    t.targetFov = Math.max(35, Math.min(95, t.targetFov + e.deltaY * 0.05));
   };
 
-  // Gyroscope / Device Motion Handler
   const toggleGyroscope = async () => {
     if (gyroEnabled) {
       setGyroEnabled(false);
       window.removeEventListener('deviceorientation', handleOrientation);
       return;
     }
-
-    if (
-      typeof DeviceOrientationEvent !== 'undefined' &&
-      typeof DeviceOrientationEvent.requestPermission === 'function'
-    ) {
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
       try {
         const response = await DeviceOrientationEvent.requestPermission();
         if (response === 'granted') {
           setGyroEnabled(true);
           window.addEventListener('deviceorientation', handleOrientation);
-        } else {
-          alert('Device motion permission was not granted.');
         }
-      } catch (e) {
-        console.warn('Orientation permission error:', e);
-      }
+      } catch (e) {}
     } else if ('ondeviceorientation' in window) {
       setGyroEnabled(true);
       window.addEventListener('deviceorientation', handleOrientation);
-    } else {
-      alert('Device orientation sensors are not available on this device.');
     }
   };
 
   const handleOrientation = (e) => {
     if (!gyroEnabled || e.alpha === null) return;
     const t = threeRef.current;
-    // Map device gamma/beta to pitch and alpha to yaw
     t.targetLon = -e.alpha;
     t.targetLat = Math.max(-85, Math.min(85, e.beta - 90));
   };
-
-  // Clean gyro on unmount
-  useEffect(() => {
-    return () => {
-      window.removeEventListener('deviceorientation', handleOrientation);
-    };
-  }, [gyroEnabled]);
 
   const toggleFullscreen = () => {
     if (!containerRef.current) return;
@@ -697,7 +738,6 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
     }
   };
 
-  // Reset to neutral forward view
   const handleResetView = () => {
     const t = threeRef.current;
     t.targetLon = loc.initialYaw || 0;
@@ -707,7 +747,6 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
     t.velLat = 0;
   };
 
-  // Next and Prev Room
   const handleNext = () => {
     const nextIdx = (currentIndex + 1) % locationKeys.length;
     handleSwitchLocation(locationKeys[nextIdx]);
@@ -724,7 +763,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
         position: 'fixed',
         inset: 0,
         zIndex: 120,
-        background: 'rgba(5, 7, 15, 0.94)',
+        background: 'rgba(5, 7, 15, 0.95)',
         backdropFilter: 'blur(16px)',
         display: 'flex',
         alignItems: 'center',
@@ -736,8 +775,8 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
         ref={containerRef}
         style={{
           width: '100%',
-          maxWidth: isFullscreen ? '100vw' : '1280px',
-          height: isFullscreen ? '100vh' : '90vh',
+          maxWidth: isFullscreen ? '100vw' : '1300px',
+          height: isFullscreen ? '100vh' : '92vh',
           background: '#05070f',
           borderRadius: isFullscreen ? 0 : '20px',
           border: isFullscreen ? 'none' : '1px solid rgba(255, 255, 255, 0.12)',
@@ -749,7 +788,91 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
         }}
       >
         {/* ================================================================== */}
-        {/* TOP FLOATING CONTROL BAR: BRANDING, COMPASS, ZOOM, GYRO, AUDIO    */}
+        {/* GUIDED DRONE FLYTHROUGH HUD BANNER (LIKE THE VIDEO)                 */}
+        {/* ================================================================== */}
+        {isGuidedFlight && (
+          <div
+            style={{
+              position: 'absolute',
+              top: '72px',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              zIndex: 25,
+              background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.92), rgba(168, 85, 247, 0.92))',
+              border: '1px solid rgba(255, 255, 255, 0.3)',
+              borderRadius: '30px',
+              padding: '8px 20px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '14px',
+              boxShadow: '0 8px 30px rgba(239, 68, 68, 0.45)',
+              backdropFilter: 'blur(10px)',
+              animation: 'pulseGlow 2s infinite'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ fontSize: '16px' }}>🛸</span>
+              <div>
+                <strong style={{ fontSize: '13px', color: '#ffffff', display: 'block' }}>
+                  FPV Drone Guided Tour: Stop {loc.order} of 10
+                </strong>
+                <span style={{ fontSize: '11px', color: 'rgba(255, 255, 255, 0.85)' }}>
+                  {loc.name} • Video Stamp: {loc.timestamp}
+                </span>
+              </div>
+            </div>
+
+            <div style={{ height: '24px', width: '1px', background: 'rgba(255, 255, 255, 0.3)' }} />
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ fontSize: '11.5px', color: '#ffffff', fontWeight: '700' }}>
+                Next stop in {flightTimeRemaining}s
+              </span>
+
+              <button
+                onClick={handleNext}
+                title="Fly to Next Stop"
+                style={{
+                  background: 'rgba(255, 255, 255, 0.2)',
+                  border: '1px solid rgba(255, 255, 255, 0.4)',
+                  borderRadius: '20px',
+                  color: 'white',
+                  padding: '4px 10px',
+                  fontSize: '11px',
+                  fontWeight: '700',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px'
+                }}
+              >
+                Skip <FastForward size={12} />
+              </button>
+
+              <button
+                onClick={() => setIsGuidedFlight(false)}
+                title="Exit Guided Flight"
+                style={{
+                  background: 'rgba(0, 0, 0, 0.3)',
+                  border: '1px solid rgba(255, 255, 255, 0.3)',
+                  borderRadius: '50%',
+                  width: '24px',
+                  height: '24px',
+                  color: 'white',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer'
+                }}
+              >
+                <X size={13} />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================== */}
+        {/* TOP FLOATING CONTROL BAR: BRANDING, COMPASS, ZOOM, VIDEO BUTTONS   */}
         {/* ================================================================== */}
         <div
           style={{
@@ -757,8 +880,8 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
             top: 0,
             left: 0,
             right: 0,
-            padding: '16px 20px',
-            background: 'linear-gradient(180deg, rgba(5,7,15,0.92) 0%, rgba(5,7,15,0) 100%)',
+            padding: '14px 20px',
+            background: 'linear-gradient(180deg, rgba(5,7,15,0.95) 0%, rgba(5,7,15,0) 100%)',
             zIndex: 20,
             display: 'flex',
             alignItems: 'center',
@@ -766,7 +889,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
             pointerEvents: 'auto'
           }}
         >
-          {/* Title, Category & Zone Counter */}
+          {/* Title, Badge & Chronological Video Stamp */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div
               style={{
@@ -804,14 +927,27 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                     borderRadius: '6px'
                   }}
                 >
-                  {loc.category}
+                  Stop {loc.order} of 10
                 </span>
 
-                <span style={{ fontSize: '11px', color: '#94a3b8' }}>
-                  Zone {currentIndex + 1} of {locationKeys.length}
+                {/* Drone Video Stamp Badge */}
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: '700',
+                    color: '#f87171',
+                    background: 'rgba(239, 68, 68, 0.15)',
+                    padding: '2px 8px',
+                    borderRadius: '6px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '4px'
+                  }}
+                >
+                  <Film size={11} /> Video {loc.timestamp}
                 </span>
 
-                {/* Live Compass Heading Pill */}
+                {/* Compass Heading Pill */}
                 <span
                   style={{
                     fontSize: '11px',
@@ -833,7 +969,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
 
               <h2
                 style={{
-                  fontSize: '18px',
+                  fontSize: '17px',
                   fontWeight: '800',
                   color: '#f8fafc',
                   margin: '2px 0 0 0',
@@ -847,15 +983,20 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
 
           {/* Quick Action Viewer Controls */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {/* 4K FPV Drone Tour Video Modal Button */}
+            {/* Start/Stop Guided Flythrough Tour */}
             <button
-              onClick={() => setShowDroneVideo(!showDroneVideo)}
-              title="Watch Official Woxsen 4K FPV Drone Flythrough Tour"
+              onClick={() => {
+                setIsGuidedFlight(!isGuidedFlight);
+                if (!isGuidedFlight) setIsAutoRotate(true);
+              }}
+              title={isGuidedFlight ? 'Stop Guided Flythrough' : 'Start Auto Guided Drone Flythrough'}
               style={{
-                background: showDroneVideo ? 'rgba(239, 68, 68, 0.3)' : 'rgba(239, 68, 68, 0.15)',
-                border: '1px solid ' + (showDroneVideo ? 'rgba(239, 68, 68, 0.7)' : 'rgba(239, 68, 68, 0.35)'),
-                color: '#f87171',
-                padding: '8px 12px',
+                background: isGuidedFlight
+                  ? 'linear-gradient(135deg, #ef4444, #a855f7)'
+                  : 'rgba(239, 68, 68, 0.18)',
+                border: '1px solid ' + (isGuidedFlight ? '#f87171' : 'rgba(239, 68, 68, 0.4)'),
+                color: 'white',
+                padding: '7px 12px',
                 borderRadius: '10px',
                 cursor: 'pointer',
                 display: 'flex',
@@ -864,11 +1005,35 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                 fontSize: '12px',
                 fontWeight: '700',
                 backdropFilter: 'blur(8px)',
-                boxShadow: '0 2px 10px rgba(239, 68, 68, 0.2)'
+                boxShadow: isGuidedFlight ? '0 0 20px rgba(239, 68, 68, 0.6)' : 'none'
               }}
             >
-              <Film size={15} />
-              <span className="hidden-mobile">{showDroneVideo ? 'Exit Drone Video' : 'FPV Drone Flythrough'}</span>
+              <span>🛸</span>
+              <span className="hidden-mobile">
+                {isGuidedFlight ? 'Pause Guided Tour' : 'Guided Flythrough'}
+              </span>
+            </button>
+
+            {/* Toggle PiP Drone Video */}
+            <button
+              onClick={() => setShowDronePiP(!showDronePiP)}
+              title="Toggle Drone Cam Picture-in-Picture"
+              style={{
+                background: showDronePiP ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid ' + (showDronePiP ? 'rgba(56, 189, 248, 0.5)' : 'rgba(255, 255, 255, 0.12)'),
+                color: showDronePiP ? '#38bdf8' : '#cbd5e1',
+                padding: '7px 11px',
+                borderRadius: '10px',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                fontSize: '12px',
+                fontWeight: '600'
+              }}
+            >
+              <Tv size={15} />
+              <span className="hidden-mobile">Drone PiP</span>
             </button>
 
             {/* Auto Pan Toggle */}
@@ -879,19 +1044,18 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                 background: isAutoRotate ? 'rgba(236, 72, 153, 0.25)' : 'rgba(255, 255, 255, 0.08)',
                 border: '1px solid ' + (isAutoRotate ? 'rgba(236, 72, 153, 0.5)' : 'rgba(255, 255, 255, 0.12)'),
                 color: isAutoRotate ? '#f472b6' : '#cbd5e1',
-                padding: '8px 12px',
+                padding: '7px 11px',
                 borderRadius: '10px',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '6px',
+                gap: '5px',
                 fontSize: '12px',
-                fontWeight: '600',
-                backdropFilter: 'blur(8px)'
+                fontWeight: '600'
               }}
             >
-              {isAutoRotate ? <Pause size={15} /> : <Play size={15} />}
-              <span className="hidden-mobile">{isAutoRotate ? 'Auto-Pan On' : 'Auto-Pan Off'}</span>
+              {isAutoRotate ? <Pause size={14} /> : <Play size={14} />}
+              <span className="hidden-mobile">{isAutoRotate ? 'Pan On' : 'Pan Off'}</span>
             </button>
 
             {/* Audio Toggle */}
@@ -900,12 +1064,12 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                 setAudioEnabled(!audioEnabled);
                 if (!audioEnabled) playRoomArrivalChime();
               }}
-              title={audioEnabled ? 'Mute Tour Chimes' : 'Enable Spatial Audio Chimes'}
+              title={audioEnabled ? 'Mute Chimes' : 'Enable Spatial Audio Chimes'}
               style={{
                 background: audioEnabled ? 'rgba(168, 85, 247, 0.25)' : 'rgba(255, 255, 255, 0.08)',
                 border: '1px solid ' + (audioEnabled ? 'rgba(168, 85, 247, 0.5)' : 'rgba(255, 255, 255, 0.12)'),
                 color: audioEnabled ? '#c084fc' : '#cbd5e1',
-                padding: '8px',
+                padding: '7px',
                 borderRadius: '10px',
                 cursor: 'pointer'
               }}
@@ -913,7 +1077,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
               {audioEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
             </button>
 
-            {/* Gyroscope VR Motion Toggle (Mobile/Tablet) */}
+            {/* Gyroscope VR Motion Toggle */}
             <button
               onClick={toggleGyroscope}
               title={gyroEnabled ? 'Turn Off Gyroscope VR' : 'Enable Gyroscope Motion'}
@@ -921,7 +1085,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                 background: gyroEnabled ? 'rgba(34, 197, 94, 0.25)' : 'rgba(255, 255, 255, 0.08)',
                 border: '1px solid ' + (gyroEnabled ? 'rgba(34, 197, 94, 0.5)' : 'rgba(255, 255, 255, 0.12)'),
                 color: gyroEnabled ? '#4ade80' : '#cbd5e1',
-                padding: '8px',
+                padding: '7px',
                 borderRadius: '10px',
                 cursor: 'pointer'
               }}
@@ -935,12 +1099,12 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                 const t = threeRef.current;
                 t.targetFov = Math.max(35, t.targetFov - 10);
               }}
-              title="Zoom In (Optical FOV)"
+              title="Zoom In"
               style={{
                 background: 'rgba(255, 255, 255, 0.08)',
                 border: '1px solid rgba(255, 255, 255, 0.12)',
                 color: '#cbd5e1',
-                padding: '8px',
+                padding: '7px',
                 borderRadius: '10px',
                 cursor: 'pointer'
               }}
@@ -954,12 +1118,12 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                 const t = threeRef.current;
                 t.targetFov = Math.min(95, t.targetFov + 10);
               }}
-              title="Zoom Out (Wide FOV)"
+              title="Zoom Out"
               style={{
                 background: 'rgba(255, 255, 255, 0.08)',
                 border: '1px solid rgba(255, 255, 255, 0.12)',
                 color: '#cbd5e1',
-                padding: '8px',
+                padding: '7px',
                 borderRadius: '10px',
                 cursor: 'pointer'
               }}
@@ -970,12 +1134,12 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
             {/* Reset View */}
             <button
               onClick={handleResetView}
-              title="Reset View Orientation"
+              title="Reset View"
               style={{
                 background: 'rgba(255, 255, 255, 0.08)',
                 border: '1px solid rgba(255, 255, 255, 0.12)',
                 color: '#cbd5e1',
-                padding: '8px',
+                padding: '7px',
                 borderRadius: '10px',
                 cursor: 'pointer'
               }}
@@ -986,12 +1150,12 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
             {/* Toggle Specs Drawer */}
             <button
               onClick={() => setShowInfo(!showInfo)}
-              title="Toggle Facility Specifications"
+              title="Toggle Facility Specs"
               style={{
                 background: showInfo ? 'rgba(59, 130, 246, 0.25)' : 'rgba(255, 255, 255, 0.08)',
                 border: '1px solid ' + (showInfo ? 'rgba(59, 130, 246, 0.5)' : 'rgba(255, 255, 255, 0.12)'),
                 color: showInfo ? '#60a5fa' : '#cbd5e1',
-                padding: '8px',
+                padding: '7px',
                 borderRadius: '10px',
                 cursor: 'pointer'
               }}
@@ -1007,7 +1171,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                 background: showMiniMap ? 'rgba(16, 185, 129, 0.25)' : 'rgba(255, 255, 255, 0.08)',
                 border: '1px solid ' + (showMiniMap ? 'rgba(16, 185, 129, 0.5)' : 'rgba(255, 255, 255, 0.12)'),
                 color: showMiniMap ? '#34d399' : '#cbd5e1',
-                padding: '8px',
+                padding: '7px',
                 borderRadius: '10px',
                 cursor: 'pointer'
               }}
@@ -1023,7 +1187,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                 background: 'rgba(255, 255, 255, 0.08)',
                 border: '1px solid rgba(255, 255, 255, 0.12)',
                 color: '#cbd5e1',
-                padding: '8px',
+                padding: '7px',
                 borderRadius: '10px',
                 cursor: 'pointer'
               }}
@@ -1039,7 +1203,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                 background: 'rgba(239, 68, 68, 0.18)',
                 border: '1px solid rgba(239, 68, 68, 0.4)',
                 color: '#f87171',
-                padding: '8px',
+                padding: '7px',
                 borderRadius: '10px',
                 cursor: 'pointer'
               }}
@@ -1074,60 +1238,57 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
         {/* ================================================================== */}
         {/* DYNAMIC 3D SPHERICAL HOTSPOTS OVERLAY                              */}
         {/* ================================================================== */}
-        {projectedHotspots.map((hs) => {
-          const targetItem = TOUR_LOCATIONS[hs.target];
-          return (
+        {projectedHotspots.map((hs) => (
+          <div
+            key={hs.id}
+            onClick={() => handleSwitchLocation(hs.target)}
+            title={`Teleport to ${hs.label}`}
+            style={{
+              position: 'absolute',
+              left: `${hs.screenX}px`,
+              top: `${hs.screenY}px`,
+              transform: 'translate(-50%, -50%)',
+              zIndex: 15,
+              cursor: 'pointer',
+              pointerEvents: 'auto',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              background: 'rgba(15, 23, 42, 0.9)',
+              border: '2px solid #ec4899',
+              borderRadius: '30px',
+              padding: '7px 14px',
+              boxShadow: '0 0 24px rgba(236, 72, 153, 0.8), 0 4px 12px rgba(0,0,0,0.6)',
+              backdropFilter: 'blur(8px)',
+              transition: 'transform 0.15s ease-out, background 0.15s',
+              animation: 'pulseGlow 2.5s infinite'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'translate(-50%, -50%) scale(1.12)';
+              e.currentTarget.style.background = '#ec4899';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'translate(-50%, -50%) scale(1)';
+              e.currentTarget.style.background = 'rgba(15, 23, 42, 0.9)';
+            }}
+          >
             <div
-              key={hs.id}
-              onClick={() => handleSwitchLocation(hs.target)}
-              title={`Teleport to ${hs.label}`}
               style={{
-                position: 'absolute',
-                left: `${hs.screenX}px`,
-                top: `${hs.screenY}px`,
-                transform: 'translate(-50%, -50%)',
-                zIndex: 15,
-                cursor: 'pointer',
-                pointerEvents: 'auto',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                background: 'rgba(15, 23, 42, 0.88)',
-                border: '2px solid #ec4899',
-                borderRadius: '30px',
-                padding: '7px 14px',
-                boxShadow: '0 0 24px rgba(236, 72, 153, 0.8), 0 4px 12px rgba(0,0,0,0.6)',
-                backdropFilter: 'blur(8px)',
-                transition: 'transform 0.15s ease-out, background 0.15s',
-                animation: 'pulseGlow 2.5s infinite'
+                width: '10px',
+                height: '10px',
+                borderRadius: '50%',
+                background: '#34d399',
+                boxShadow: '0 0 10px #34d399'
               }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translate(-50%, -50%) scale(1.12)';
-                e.currentTarget.style.background = '#ec4899';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translate(-50%, -50%) scale(1)';
-                e.currentTarget.style.background = 'rgba(15, 23, 42, 0.88)';
-              }}
-            >
-              <div
-                style={{
-                  width: '10px',
-                  height: '10px',
-                  borderRadius: '50%',
-                  background: '#34d399',
-                  boxShadow: '0 0 10px #34d399'
-                }}
-              />
-              <span style={{ fontSize: '12px', fontWeight: '800', color: '#ffffff', whiteSpace: 'nowrap' }}>
-                {hs.label}
-              </span>
-              <Sparkles size={13} style={{ color: '#f472b6' }} />
-            </div>
-          );
-        })}
+            />
+            <span style={{ fontSize: '12px', fontWeight: '800', color: '#ffffff', whiteSpace: 'nowrap' }}>
+              {hs.label}
+            </span>
+            <Sparkles size={13} style={{ color: '#f472b6' }} />
+          </div>
+        ))}
 
-        {/* Transitioning Fade Overlay */}
+        {/* Transitioning Zoom-Warp Overlay */}
         {isTransitioning && (
           <div
             style={{
@@ -1141,10 +1302,10 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
           />
         )}
 
-        {/* Quick Prev / Next Arrows */}
+        {/* Prev / Next Arrows */}
         <button
           onClick={handlePrev}
-          title="Previous Facility"
+          title="Previous Stop"
           style={{
             position: 'absolute',
             left: '16px',
@@ -1172,7 +1333,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
 
         <button
           onClick={handleNext}
-          title="Next Facility"
+          title="Next Stop"
           style={{
             position: 'absolute',
             right: '16px',
@@ -1199,7 +1360,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
         </button>
 
         {/* ================================================================== */}
-        {/* INTERACTIVE CAMPUS RADAR MINI-MAP & VIEWING CONE                   */}
+        {/* CAMPUS RADAR MAP WITH ANIMATED DRONE FLIGHT PATH                   */}
         {/* ================================================================== */}
         {showMiniMap && (
           <div
@@ -1207,8 +1368,8 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
               position: 'absolute',
               top: '80px',
               right: '20px',
-              width: '220px',
-              background: 'rgba(10, 15, 26, 0.92)',
+              width: '230px',
+              background: 'rgba(10, 15, 26, 0.94)',
               border: '1px solid rgba(255, 255, 255, 0.15)',
               borderRadius: '16px',
               padding: '12px',
@@ -1228,55 +1389,43 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Navigation size={14} style={{ color: '#38bdf8' }} />
                 <span style={{ fontSize: '11px', fontWeight: '800', color: '#e2e8f0', textTransform: 'uppercase' }}>
-                  200-Acre Master Plan
+                  Drone Flight Path
                 </span>
               </div>
-              <span style={{ fontSize: '10px', color: '#94a3b8' }}>Live Radar</span>
+              <span style={{ fontSize: '10px', color: '#94a3b8' }}>10 Stops</span>
             </div>
 
-            {/* Radar Canvas with viewing angle cone */}
             <div
               style={{
                 position: 'relative',
                 width: '100%',
-                height: '135px',
+                height: '145px',
                 background: 'radial-gradient(ellipse at center, #1e293b 0%, #0a0f1d 100%)',
                 borderRadius: '10px',
                 border: '1px dashed rgba(255, 255, 255, 0.15)',
                 overflow: 'hidden'
               }}
             >
-              {/* Concentric Radar Rings */}
-              <div
+              {/* Animated Flight Path SVG Lines connecting all 10 stops */}
+              <svg
                 style={{
                   position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  width: '90px',
-                  height: '90px',
-                  marginTop: '-45px',
-                  marginLeft: '-45px',
-                  borderRadius: '50%',
-                  border: '1px solid rgba(56, 189, 248, 0.2)',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
                   pointerEvents: 'none'
                 }}
-              />
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  width: '50px',
-                  height: '50px',
-                  marginTop: '-25px',
-                  marginLeft: '-25px',
-                  borderRadius: '50%',
-                  border: '1px solid rgba(56, 189, 248, 0.3)',
-                  pointerEvents: 'none'
-                }}
-              />
+              >
+                <polyline
+                  points="30,22 38,38 48,55 58,64 62,46 42,61 32,104 70,93 60,84 50,38"
+                  fill="none"
+                  stroke="rgba(236, 72, 153, 0.45)"
+                  strokeWidth="2"
+                  strokeDasharray="4 4"
+                />
+              </svg>
 
-              {/* Real-time Dynamic Radar Viewing Cone pointing in camera's heading direction */}
+              {/* Dynamic Radar Viewing Cone */}
               <div
                 style={{
                   position: 'absolute',
@@ -1301,37 +1450,45 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                 />
               </div>
 
-              {/* Pins for each facility */}
-              {Object.values(TOUR_LOCATIONS).map((p) => {
+              {/* Pins for each stop */}
+              {Object.values(TOUR_STOPS).map((p) => {
                 const isActive = p.id === currentId;
                 return (
                   <button
                     key={p.id}
                     onClick={() => handleSwitchLocation(p.id)}
-                    title={p.name}
+                    title={`Stop ${p.order}: ${p.name}`}
                     style={{
                       position: 'absolute',
                       left: `${p.mapCoord.x}%`,
                       top: `${p.mapCoord.y}%`,
                       transform: 'translate(-50%, -50%)',
-                      width: isActive ? '16px' : '10px',
-                      height: isActive ? '16px' : '10px',
+                      width: isActive ? '18px' : '10px',
+                      height: isActive ? '18px' : '10px',
                       borderRadius: '50%',
-                      background: isActive ? '#ec4899' : '#38bdf8',
+                      background: isActive ? '#ef4444' : '#38bdf8',
                       border: isActive ? '2px solid white' : '1px solid rgba(255,255,255,0.7)',
-                      boxShadow: isActive ? '0 0 12px #ec4899' : 'none',
+                      boxShadow: isActive ? '0 0 12px #ef4444' : 'none',
                       cursor: 'pointer',
                       padding: 0,
                       zIndex: isActive ? 6 : 2,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '8px',
+                      color: 'white',
+                      fontWeight: '800',
                       transition: 'all 0.2s'
                     }}
-                  />
+                  >
+                    {isActive ? '🛸' : p.order}
+                  </button>
                 );
               })}
             </div>
 
             <div style={{ marginTop: '8px', fontSize: '10.5px', color: '#94a3b8', textAlign: 'center' }}>
-              <span style={{ color: '#ec4899', fontWeight: '700' }}>●</span> Viewing:{' '}
+              <span style={{ color: '#ef4444', fontWeight: '700' }}>● Stop {loc.order}:</span>{' '}
               <strong style={{ color: '#f1f5f9' }}>{loc.name.split(' ')[0]}</strong>
             </div>
           </div>
@@ -1345,7 +1502,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
             style={{
               position: 'absolute',
               left: '20px',
-              bottom: '100px',
+              bottom: '105px',
               maxWidth: '430px',
               background: 'rgba(10, 15, 26, 0.94)',
               border: '1px solid rgba(255, 255, 255, 0.15)',
@@ -1357,27 +1514,41 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-              <span style={{ fontSize: '11px', fontWeight: '800', color: '#38bdf8', letterSpacing: '0.5px' }}>
-                WOXSEN 360° FACILITY SPECIFICATION
-              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span
+                  style={{
+                    fontSize: '10px',
+                    fontWeight: '800',
+                    color: '#ef4444',
+                    background: 'rgba(239, 68, 68, 0.15)',
+                    padding: '2px 6px',
+                    borderRadius: '4px'
+                  }}
+                >
+                  STOP {loc.order} / 10
+                </span>
+                <span style={{ fontSize: '11px', fontWeight: '700', color: '#38bdf8' }}>
+                  {loc.category}
+                </span>
+              </div>
               <span style={{ fontSize: '11px', color: '#94a3b8' }}>
                 GPS: {loc.gps}
               </span>
             </div>
 
-            <p style={{ fontSize: '12.5px', color: '#cbd5e1', lineHeight: '1.5', margin: '0 0 12px 0' }}>
+            <p style={{ fontSize: '12.5px', color: '#cbd5e1', lineHeight: '1.5', margin: '0 0 10px 0' }}>
               {loc.description}
             </p>
 
             {/* Metrics */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '12px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '10px' }}>
               <div style={{ background: 'rgba(255, 255, 255, 0.05)', padding: '6px 10px', borderRadius: '8px' }}>
-                <span style={{ fontSize: '10px', color: '#94a3b8', display: 'block' }}>Built-Up Area</span>
+                <span style={{ fontSize: '10px', color: '#94a3b8', display: 'block' }}>Built-Up / Scale</span>
                 <strong style={{ fontSize: '12px', color: '#f8fafc' }}>{loc.area}</strong>
               </div>
               <div style={{ background: 'rgba(255, 255, 255, 0.05)', padding: '6px 10px', borderRadius: '8px' }}>
-                <span style={{ fontSize: '10px', color: '#94a3b8', display: 'block' }}>Capacity / Scale</span>
-                <strong style={{ fontSize: '12px', color: '#f8fafc' }}>{loc.capacity}</strong>
+                <span style={{ fontSize: '10px', color: '#94a3b8', display: 'block' }}>Flight Video Stamp</span>
+                <strong style={{ fontSize: '12px', color: '#f87171' }}>{loc.timestamp} in 4K Video</strong>
               </div>
             </div>
 
@@ -1404,7 +1575,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
             {/* Actions */}
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <button
-                onClick={() => setShowDroneVideo(true)}
+                onClick={() => setShowFullTheatreVideo(true)}
                 style={{
                   width: '100%',
                   display: 'flex',
@@ -1419,11 +1590,11 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                   fontSize: '11.5px',
                   fontWeight: '700',
                   cursor: 'pointer',
-                  marginBottom: '4px'
+                  marginBottom: '2px'
                 }}
               >
                 <Film size={13} />
-                Watch Official 4K FPV Drone Campus Flythrough (YouTube)
+                Watch Official 4K FPV Drone Campus Flythrough (Full Video)
               </button>
 
               <a
@@ -1480,7 +1651,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
         <div
           style={{
             position: 'absolute',
-            bottom: '96px',
+            bottom: '100px',
             left: '50%',
             transform: 'translateX(-50%)',
             background: 'rgba(5, 7, 15, 0.75)',
@@ -1498,11 +1669,82 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
           }}
         >
           <Eye size={13} style={{ color: '#38bdf8' }} />
-          <span>Drag or swipe <strong>Right, Left, Up, Down</strong> to look around in 360° WebGL • Scroll to zoom</span>
+          <span>Look <strong>Right, Left, Up, Down</strong> in 360° • Click hotspots to fly to next stop</span>
         </div>
 
         {/* ================================================================== */}
-        {/* BOTTOM THUMBNAIL NAVIGATION CAROUSEL                               */}
+        {/* PICTURE-IN-PICTURE (PiP) DRONE CAM CORNER PLAYER                   */}
+        {/* ================================================================== */}
+        {showDronePiP && (
+          <div
+            style={{
+              position: 'absolute',
+              bottom: '110px',
+              right: '20px',
+              width: '320px',
+              background: '#090d16',
+              border: '2px solid rgba(56, 189, 248, 0.5)',
+              borderRadius: '14px',
+              overflow: 'hidden',
+              boxShadow: '0 15px 40px rgba(0,0,0,0.8)',
+              zIndex: 25
+            }}
+          >
+            <div
+              style={{
+                padding: '6px 10px',
+                background: 'rgba(15, 23, 42, 0.9)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span style={{ fontSize: '11px' }}>🛸</span>
+                <span style={{ fontSize: '11px', fontWeight: '800', color: '#f8fafc' }}>
+                  FPV Cam: {loc.name.split(' ')[0]} ({loc.timestamp})
+                </span>
+              </div>
+
+              <div style={{ display: 'flex', gap: '4px' }}>
+                <button
+                  onClick={() => setShowFullTheatreVideo(true)}
+                  title="Expand to Full Theatre Video"
+                  style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
+                >
+                  <Maximize2 size={13} />
+                </button>
+                <button
+                  onClick={() => setShowDronePiP(false)}
+                  title="Close Drone PiP"
+                  style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
+                >
+                  <X size={14} />
+                </button>
+              </div>
+            </div>
+
+            <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden' }}>
+              <iframe
+                src={`https://www.youtube.com/embed/rt-t2BOYGJM?start=${loc.videoSec}&autoplay=1&mute=1&rel=0`}
+                title="Woxsen Drone Flight PiP"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: '100%',
+                  border: 'none'
+                }}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================== */}
+        {/* BOTTOM THUMBNAIL NAVIGATION CAROUSEL (10 CHRONOLOGICAL STOPS)     */}
         {/* ================================================================== */}
         <div
           style={{
@@ -1517,7 +1759,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
           }}
         >
           {locationKeys.map((key) => {
-            const item = TOUR_LOCATIONS[key];
+            const item = TOUR_STOPS[key];
             const isSelected = key === currentId;
             return (
               <button
@@ -1530,10 +1772,10 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                   padding: '6px 12px',
                   borderRadius: '10px',
                   background: isSelected
-                    ? 'linear-gradient(135deg, rgba(236, 72, 153, 0.35), rgba(139, 92, 246, 0.35))'
+                    ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.35), rgba(168, 85, 247, 0.35))'
                     : 'rgba(255, 255, 255, 0.04)',
                   border: isSelected
-                    ? '1.5px solid #ec4899'
+                    ? '1.5px solid #ef4444'
                     : '1px solid rgba(255, 255, 255, 0.08)',
                   cursor: 'pointer',
                   flexShrink: 0,
@@ -1541,27 +1783,49 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                   textAlign: 'left'
                 }}
               >
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  style={{
-                    width: '42px',
-                    height: '30px',
-                    borderRadius: '6px',
-                    objectFit: 'cover'
-                  }}
-                />
-                <div>
-                  <strong
+                <div style={{ position: 'relative' }}>
+                  <img
+                    src={item.image}
+                    alt={item.name}
                     style={{
-                      display: 'block',
-                      fontSize: '11.5px',
-                      color: isSelected ? '#f472b6' : '#e2e8f0',
-                      whiteSpace: 'nowrap'
+                      width: '44px',
+                      height: '30px',
+                      borderRadius: '6px',
+                      objectFit: 'cover'
+                    }}
+                  />
+                  <span
+                    style={{
+                      position: 'absolute',
+                      bottom: '2px',
+                      right: '2px',
+                      fontSize: '8px',
+                      fontWeight: '800',
+                      background: 'rgba(0,0,0,0.75)',
+                      color: '#f87171',
+                      padding: '1px 3px',
+                      borderRadius: '3px'
                     }}
                   >
-                    {item.name}
-                  </strong>
+                    {item.timestamp}
+                  </span>
+                </div>
+
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <span style={{ fontSize: '9px', fontWeight: '800', color: '#ef4444' }}>
+                      #{item.order}
+                    </span>
+                    <strong
+                      style={{
+                        fontSize: '11px',
+                        color: isSelected ? '#f87171' : '#e2e8f0',
+                        whiteSpace: 'nowrap'
+                      }}
+                    >
+                      {item.name}
+                    </strong>
+                  </div>
                   <span style={{ fontSize: '9.5px', color: '#94a3b8' }}>{item.category}</span>
                 </div>
               </button>
@@ -1570,9 +1834,9 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
         </div>
 
         {/* ================================================================== */}
-        {/* 4K FPV DRONE CAMPUS FLYTHROUGH VIDEO OVERLAY (YOUTUBE)             */}
+        {/* 4K FPV DRONE CAMPUS FLYTHROUGH THEATRE VIDEO OVERLAY                */}
         {/* ================================================================== */}
-        {showDroneVideo && (
+        {showFullTheatreVideo && (
           <div
             style={{
               position: 'absolute',
@@ -1636,7 +1900,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
                 </div>
 
                 <button
-                  onClick={() => setShowDroneVideo(false)}
+                  onClick={() => setShowFullTheatreVideo(false)}
                   title="Close Video"
                   style={{
                     background: 'rgba(255, 255, 255, 0.08)',
@@ -1654,7 +1918,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
               {/* 16:9 Responsive Video Iframe */}
               <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden' }}>
                 <iframe
-                  src="https://www.youtube.com/embed/rt-t2BOYGJM?autoplay=1&rel=0"
+                  src={`https://www.youtube.com/embed/rt-t2BOYGJM?start=${loc.videoSec}&autoplay=1&rel=0`}
                   title="Fly with Us Through Woxsen University : Full Campus Tour"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
