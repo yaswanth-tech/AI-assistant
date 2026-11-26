@@ -22,7 +22,8 @@ import {
   VolumeX,
   Smartphone,
   Eye,
-  Crosshair
+  Crosshair,
+  Film
 } from 'lucide-react';
 
 // ============================================================================
@@ -254,6 +255,7 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
   const [currentFov, setCurrentFov] = useState(75);
   const [projectedHotspots, setProjectedHotspots] = useState([]);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [showDroneVideo, setShowDroneVideo] = useState(false);
 
   const containerRef = useRef(null);
   const canvasMountRef = useRef(null);
@@ -845,6 +847,30 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
 
           {/* Quick Action Viewer Controls */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {/* 4K FPV Drone Tour Video Modal Button */}
+            <button
+              onClick={() => setShowDroneVideo(!showDroneVideo)}
+              title="Watch Official Woxsen 4K FPV Drone Flythrough Tour"
+              style={{
+                background: showDroneVideo ? 'rgba(239, 68, 68, 0.3)' : 'rgba(239, 68, 68, 0.15)',
+                border: '1px solid ' + (showDroneVideo ? 'rgba(239, 68, 68, 0.7)' : 'rgba(239, 68, 68, 0.35)'),
+                color: '#f87171',
+                padding: '8px 12px',
+                borderRadius: '10px',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                fontSize: '12px',
+                fontWeight: '700',
+                backdropFilter: 'blur(8px)',
+                boxShadow: '0 2px 10px rgba(239, 68, 68, 0.2)'
+              }}
+            >
+              <Film size={15} />
+              <span className="hidden-mobile">{showDroneVideo ? 'Exit Drone Video' : 'FPV Drone Flythrough'}</span>
+            </button>
+
             {/* Auto Pan Toggle */}
             <button
               onClick={() => setIsAutoRotate(!isAutoRotate)}
@@ -1376,7 +1402,30 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
             </div>
 
             {/* Actions */}
-            <div style={{ display: 'flex', gap: '8px' }}>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <button
+                onClick={() => setShowDroneVideo(true)}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  padding: '8px',
+                  borderRadius: '8px',
+                  background: 'rgba(239, 68, 68, 0.18)',
+                  border: '1px solid rgba(239, 68, 68, 0.4)',
+                  color: '#f87171',
+                  fontSize: '11.5px',
+                  fontWeight: '700',
+                  cursor: 'pointer',
+                  marginBottom: '4px'
+                }}
+              >
+                <Film size={13} />
+                Watch Official 4K FPV Drone Campus Flythrough (YouTube)
+              </button>
+
               <a
                 href={`https://maps.google.com/?q=${encodeURIComponent(loc.gps)}`}
                 target="_blank"
@@ -1519,6 +1568,109 @@ export default function VirtualTourModal({ isOpen, onClose, initialLocation = 'l
             );
           })}
         </div>
+
+        {/* ================================================================== */}
+        {/* 4K FPV DRONE CAMPUS FLYTHROUGH VIDEO OVERLAY (YOUTUBE)             */}
+        {/* ================================================================== */}
+        {showDroneVideo && (
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              zIndex: 35,
+              background: 'rgba(5, 7, 15, 0.95)',
+              backdropFilter: 'blur(16px)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '24px'
+            }}
+          >
+            <div
+              style={{
+                width: '100%',
+                maxWidth: '960px',
+                background: '#090d16',
+                borderRadius: '18px',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                overflow: 'hidden',
+                boxShadow: '0 30px 80px rgba(0,0,0,0.85)',
+                display: 'flex',
+                flexDirection: 'column'
+              }}
+            >
+              <div
+                style={{
+                  padding: '14px 20px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+                  background: 'rgba(15, 23, 42, 0.8)'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <div
+                    style={{
+                      width: '32px',
+                      height: '32px',
+                      borderRadius: '8px',
+                      background: 'rgba(239, 68, 68, 0.2)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: '#f87171'
+                    }}
+                  >
+                    <Film size={18} />
+                  </div>
+                  <div>
+                    <h3 style={{ fontSize: '14px', fontWeight: '800', color: '#f8fafc', margin: 0 }}>
+                      Fly with Us Through Woxsen University : Full Campus Tour of World-Class Infrastructure!
+                    </h3>
+                    <p style={{ fontSize: '11px', color: '#94a3b8', margin: '2px 0 0 0' }}>
+                      Official Woxsen University 4K FPV Drone Flythrough • Duration: 3m 20s
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => setShowDroneVideo(false)}
+                  title="Close Video"
+                  style={{
+                    background: 'rgba(255, 255, 255, 0.08)',
+                    border: '1px solid rgba(255, 255, 255, 0.15)',
+                    borderRadius: '8px',
+                    color: '#cbd5e1',
+                    padding: '6px',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              {/* 16:9 Responsive Video Iframe */}
+              <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden' }}>
+                <iframe
+                  src="https://www.youtube.com/embed/rt-t2BOYGJM?autoplay=1&rel=0"
+                  title="Fly with Us Through Woxsen University : Full Campus Tour"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                    border: 'none'
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
