@@ -85,7 +85,7 @@ export default function Sidebar({
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <img
                 src="/resources/logo_without.png"
-                alt="MDX Logo"
+                alt="Woxsen Logo"
                 style={{ width: '28px', height: '28px', objectFit: 'contain' }}
                 onError={(e) => { e.currentTarget.style.display = 'none'; }}
               />

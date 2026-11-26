@@ -82,6 +82,22 @@ The assistant dynamically executes tools to generate rich interactive widgets:
 - **Markdown & Code Highlighting**: Syntax-highlighted code blocks with one-click copy buttons and GFM tables.
 - **Mobile Responsive Drawer**: Fully optimized for mobile screens, tablets, and desktop displays.
 
+### 9. 🧭 360° Interactive Virtual Campus Tour
+- **Authentic Woxsen High-Resolution Imagery**: Built using genuine campus photos directly extracted from Woxsen University's official web domain (`https://woxsen.edu.in`), stored locally under `client/public/resources/`.
+- **8 Core Campus Facility Zones**:
+  1. *Vithal Gandhi Central Library* (70,000+ sq. ft., RFID automated kiosks, 2M+ e-resources)
+  2. *Bloomberg Finance Lab* (South Asia's premier lab with 20 live Bloomberg Terminals)
+  3. *AI & Robotics Studio* (Industry 4.0 prototyping, humanoid robotics, 3D printing, AR/VR)
+  4. *"The League" Sports Arena* (60-acre ICC cricket stadium, FIFA football pitch, 8 tennis courts, Olympic pool)
+  5. *Executive Classrooms* (Harvard-style tiered amphitheatre lecture halls with acoustic engineering)
+  6. *Student Residences & Hostels* (Air-conditioned en-suite single/twin rooms with biometric security)
+  7. *Multi-Cuisine Dining & Cafeteria* (FSSAI A+ certified multi-level food pavilion)
+  8. *Trade Tower Startup Incubator* (Venture acceleration hub with seed grants and investor pitch days)
+- **Interactive Panoramic Controls**: Click-and-drag mouse and touch panning, smooth inertia, auto-rotation toggle (cinematic 360° view), zoom controls (+/-), and fullscreen mode.
+- **Teleportation Hotspots**: Pulsing interactive markers situated inside each scene allow seamless teleportation to connected campus buildings.
+- **Campus Radar Mini-Map**: 200-acre master plan radar overlay with active position pins and quick jumping.
+- **Direct Real-World Actions**: One-click Google Maps GPS navigation to exact coordinates and official Woxsen digital walkthrough links (`https://woxsen.edu.in/campus-life/`).
+
 ---
 
 ## 🏗️ System Architecture
@@ -209,6 +225,43 @@ npm run client
 | `POST` | `/api/notifications` | Broadcast announcement via WebSocket |
 | `GET` | `/api/config` | LLM provider status, active models & database health |
 | `POST` | `/api/config/provider` | Switch active engine (`hybrid`, `openai`, `ollama`) |
+
+---
+
+## 🧭 How to Build a 360° Virtual Campus Tour From Scratch (Guide & Architecture)
+
+If you want to implement an interactive 360° virtual tour in a separate project or university portal, here is the complete blueprint:
+
+### 1. Requirements & Asset Specifications
+- **Imagery Types**:
+  - **Equirectangular 360° Panoramas** (Aspect ratio 2:1, e.g., 4096×2048 or 8192×4096 px), or
+  - **High-Resolution Architectural Wide-Angles** (like the authentic Woxsen assets extracted from `https://woxsen.edu.in`, with 16:9 or ultra-wide aspect ratios).
+- **Photography Equipment (for new captures)**:
+  - 360° Cameras (e.g., Insta360 ONE X3, Ricoh Theta Z1), or
+  - DSLR / Mirrorless camera mounted on a panoramic nodal tripod head stitched via PTGui.
+  - Or extracting official university gallery assets via automated asset scrapers.
+- **File Format & Compression**: WebP or optimized JPEG with Progressive loading, compressed to 100 KB–1 MB per node for fast CDN delivery.
+
+### 2. Core Technical Architecture
+- **Scene Graph & Topology**: A JSON structure where each campus facility is a node with:
+  - `id`: Unique identifier (e.g., `library`, `bloomberg`, `sports`)
+  - `image`: Relative or CDN asset path (`/resources/woxsen-library.webp`)
+  - `gps`: Real coordinates (`17.6538, 77.9220`) for Google Maps deep-links
+  - `hotspots`: Array of adjacent nodes with screen coordinates `(x%, y%)` for teleportation
+  - `mapCoord`: Coordinates on the campus master plan schematic
+  - `highlights` & `specs`: Area, reader capacity, lab terminals
+- **Interaction Engine**:
+  - **Pan & Tilt**: Mouse dragging and touch swiping that computes delta `(dx, dy)` and translates/rotates the scene canvas.
+  - **Kinetic Auto-Rotation**: A background `setInterval` / `requestAnimationFrame` loop advancing the pan offset by `~0.15%` per frame when idle.
+  - **Zoom & FOV**: Scale matrix between `0.9x` and `1.6x`.
+  - **Hotspot Overlay**: HTML/SVG pins rendered on top of the transformed viewport with hover tooltips and click handlers.
+  - **Radar Canvas**: Radial gradient container with coordinate pins and a sweep indicator representing viewing direction.
+
+### 3. Alternative Libraries for Standalone 360 Spherical Projects
+If you have spherical equirectangular images and want true 3D spherical mesh rendering:
+- **Three.js**: Create a `SphereGeometry(500, 60, 40)`, invert normals, apply `MeshBasicMaterial` with `TextureLoader`, and control orientation with `OrbitControls`.
+- **Photo Sphere Viewer** (`photo-sphere-viewer` npm): Turnkey equirectangular viewer with built-in virtual tour and markers plugins.
+- **Pannellum**: Lightweight JavaScript library using WebGL for panoramas with hotspot support.
 
 ---
 

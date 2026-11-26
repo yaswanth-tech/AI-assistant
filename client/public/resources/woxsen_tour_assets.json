@@ -1,0 +1,44 @@
+{
+  "library": {
+    "name": "Vithal Gandhi Central Library",
+    "localFile": "/resources/woxsen-library.webp",
+    "originalUrl": "https://woxsen.edu.in/uploads/A20240330030632.webp",
+    "sizeKB": 96
+  },
+  "bloomberg": {
+    "name": "Bloomberg Finance Lab",
+    "localFile": "/resources/woxsen-bloomberg.webp",
+    "originalUrl": "https://woxsen.edu.in/uploads/A20230707070734.webp",
+    "sizeKB": 98
+  },
+  "robotics": {
+    "name": "AI & Robotics Studio",
+    "localFile": "/resources/woxsen-robotics.webp",
+    "originalUrl": "https://woxsen.edu.in/uploads/A20230612063256.webp",
+    "sizeKB": 59
+  },
+  "sports": {
+    "name": "The League Sports Arena",
+    "localFile": "/resources/woxsen-sports.webp",
+    "originalUrl": "https://woxsen.edu.in/uploads/A20241023100759.webp",
+    "sizeKB": 1037
+  },
+  "classrooms": {
+    "name": "Executive Classrooms",
+    "localFile": "/resources/woxsen-classrooms.webp",
+    "originalUrl": "https://woxsen.edu.in/uploads/A20231114115305.webp",
+    "sizeKB": 186
+  },
+  "housing": {
+    "name": "Student Residences & Hostels",
+    "localFile": "/resources/woxsen-housing.webp",
+    "originalUrl": "https://woxsen.edu.in/uploads/A20260708071552.webp",
+    "sizeKB": 115
+  },
+  "dining": {
+    "name": "Multi-Cuisine Dining & Cafeteria",
+    "localFile": "/resources/woxsen-dining.webp",
+    "originalUrl": "https://woxsen.edu.in/uploads/A20250303034617.webp",
+    "sizeKB": 568
+  }
+}

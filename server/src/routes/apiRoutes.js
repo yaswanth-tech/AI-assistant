@@ -219,7 +219,7 @@ router.post('/appointments', async (req, res) => {
 
     const appointment = await AppointmentModel.create({
       studentName: studentName || 'Campus Student',
-      email: email || 'student@mdx.ac.mu',
+      email: email || 'student@woxsen.edu.in',
       department,
       purpose: purpose || 'Academic Advisory',
       dateTime,
@@ -249,11 +249,11 @@ router.get('/appointments/:id/ics', async (req, res) => {
       return res.status(404).send('Appointment not found');
     }
     const icsData = apt.icsData || AppointmentModel.generateICS({
-      title: `MDX Advisory: ${apt.department}`,
+      title: `Woxsen Advisory: ${apt.department}`,
       start: new Date(apt.dateTime),
       end: new Date(new Date(apt.dateTime).getTime() + 45 * 60 * 1000),
       details: apt.purpose,
-      location: 'Middlesex University Mauritius'
+      location: 'Woxsen University, Hyderabad, Telangana 502345'
     });
 
     res.setHeader('Content-Type', 'text/calendar; charset=utf-8');

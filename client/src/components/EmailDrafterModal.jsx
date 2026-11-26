@@ -14,14 +14,15 @@ export default function EmailDrafterModal({ isOpen, onClose, onSendToChat }) {
   const handleGenerate = (e) => {
     e.preventDefault();
 
-    let emailTo = 'lecturer@mdx.ac.mu';
-    if (department.includes('Admissions')) emailTo = 'admissions@mdx.ac.mu';
-    else if (department.includes('Finance')) emailTo = 'finance@mdx.ac.mu';
-    else if (department.includes('Visa')) emailTo = 'international@mdx.ac.mu';
-    else if (department.includes('IT')) emailTo = 'itsupport@mdx.ac.mu';
+    let emailTo = 'faculty@woxsen.edu.in';
+    if (department.includes('Admissions')) emailTo = 'admissions@woxsen.edu.in';
+    else if (department.includes('Finance') || department.includes('Scholarship')) emailTo = 'finance@woxsen.edu.in';
+    else if (department.includes('International') || department.includes('Exchange')) emailTo = 'international@woxsen.edu.in';
+    else if (department.includes('Trade Tower') || department.includes('Incubation')) emailTo = 'tradetower@woxsen.edu.in';
+    else if (department.includes('IT')) emailTo = 'itsupport@woxsen.edu.in';
 
     const subject = `${purpose} - [Student Name / ID]`;
-    const body = `Dear ${department},\n\nI hope this email finds you well.\n\nI am writing to respectfully request your assistance regarding ${purpose.toLowerCase()}.\n\n${details ? `Key Details: ${details}\n\n` : ''}Could you please advise me on the next steps or if any supplementary forms are required?\n\nThank you very much for your understanding and guidance.\n\nSincerely,\n[Your Full Name]\nStudent ID: [Your Student ID]\nMiddlesex University Mauritius`;
+    const body = `Dear ${department},\n\nI hope this email finds you well.\n\nI am writing to respectfully request your assistance regarding ${purpose.toLowerCase()}.\n\n${details ? `Key Details: ${details}\n\n` : ''}Could you please advise me on the next steps or if any supplementary forms are required?\n\nThank you very much for your understanding and guidance.\n\nSincerely,\n[Your Full Name]\nStudent ID: [Your Student ID]\nWoxsen University, Hyderabad`;
 
     const mailto = `mailto:${encodeURIComponent(emailTo)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
@@ -126,11 +127,12 @@ export default function EmailDrafterModal({ isOpen, onClose, onSendToChat }) {
                       outline: 'none'
                     }}
                   >
-                    <option value="Professor / Lecturer">Professor / Lecturer</option>
-                    <option value="Admissions Office">Admissions Office</option>
-                    <option value="Student Finance & Fees">Student Finance & Fees</option>
-                    <option value="International Visa Officer">International Visa Officer</option>
-                    <option value="IT Support Desk">IT Support Desk</option>
+                    <option value="Professor / School Faculty">Professor / School Faculty</option>
+                    <option value="Woxsen Admissions Office">Woxsen Admissions Office</option>
+                    <option value="Student Finance & Scholarships">Student Finance & Scholarships</option>
+                    <option value="International Relations & Exchange">International Relations & Exchange</option>
+                    <option value="Trade Tower Startup Incubation">Trade Tower Startup Incubation</option>
+                    <option value="IT Support & Digital Desk">IT Support & Digital Desk</option>
                   </select>
                 </div>
 

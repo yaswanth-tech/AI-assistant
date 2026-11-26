@@ -7,9 +7,9 @@ const inMemoryStore = {
     {
       _id: 'apt-sample-1',
       studentName: 'Alex Johnson',
-      email: 'alex@live.mdx.ac.mu',
-      department: 'Admissions Office',
-      purpose: 'Course Entry Verification',
+      email: 'alex@woxsen.edu.in',
+      department: 'Admissions Counselling',
+      purpose: 'B.Tech CSE Specialization & Scholarship Guidance',
       dateTime: new Date(Date.now() + 86400000).toISOString(),
       status: 'Confirmed',
       createdAt: new Date().toISOString()
@@ -18,15 +18,15 @@ const inMemoryStore = {
   notifications: [
     {
       _id: 'notif-1',
-      title: 'Welcome to Campus Assistant',
-      message: 'AI Multi-Agent Campus Assistant is online. Ask about courses, fees, or directions!',
+      title: 'Welcome to Woxsen University Platform',
+      message: 'Woxsen AI Digital Campus Platform is online. Explore the 7 schools, fees, Bloomberg lab, or chat with AI!',
       type: 'info',
       timestamp: new Date().toISOString()
     },
     {
       _id: 'notif-2',
-      title: 'Semester Registration Open',
-      message: 'International student enrollment and course registration is now open.',
+      title: 'Admissions & Scholarships Open',
+      message: 'WAT/WDT Admissions for Fall Batch are now accepting applications. Merit scholarships up to 50% available.',
       type: 'announcement',
       timestamp: new Date(Date.now() - 3600000).toISOString()
     }

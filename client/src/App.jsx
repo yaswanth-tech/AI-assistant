@@ -8,28 +8,29 @@ import RAGExplorerModal from './components/RAGExplorerModal';
 import SettingsModal from './components/SettingsModal';
 import EmailDrafterModal from './components/EmailDrafterModal';
 import StudyPlanModal from './components/StudyPlanModal';
+import VirtualTourModal from './components/VirtualTourModal';
 
 const DEFAULT_WELCOME_MSG = {
   id: 'welcome-msg',
   sender: 'bot',
-  agent: 'Campus AI Supervisor',
-  model: 'Intelligent Campus Assistant',
-  text: `👋 **Welcome to Middlesex University Mauritius AI Campus Assistant!**\n\nI am your intelligent personal AI assistant, designed to help you navigate academic life, campus services, and study success.\n\n### 🚀 What I Can Do For You:\n- **Academic & Course Guidance:** Ask about BSc/BA undergraduate and MSc/MBA postgraduate degree structures, accreditations, and entry prerequisites.\n- **Tuition & Installment Plans:** Inquire about exact fees, deposit deadlines, and flexible payment schedules.\n- **Campus Navigation & GPS:** Get exact coordinates, walking paths, and Google Maps directions to the Library, Robotics Lab, Admin Building, and more.\n- **Appointment Scheduling:** Book advising sessions with faculties, with instant **Google Calendar** sync and downloadable **.ics** files.\n- **Document & PDF Analysis:** Attach course syllabi or assignments via the paperclip button for instant summarization.\n- **Email Drafting & Study Planning:** Draft formal emails to professors or generate personalized revision timetables.\n- **Voice Assistant:** Click the microphone to speak, or enable **Voice On** in the top bar for spoken replies!\n\n*How can I assist you today?*`,
+  agent: 'Woxsen AI Supervisor',
+  model: 'Woxsen AI & ChatGPT Assistant',
+  text: `👋 **Welcome to Woxsen University AI Campus Assistant!**\n\nI am your intelligent personal AI assistant, combining general ChatGPT-like intelligence (coding, science, mathematics, literature, daily productivity) with specialized Woxsen University campus guidance.\n\n### 🚀 What I Can Do For You:\n- **Woxsen Academic Programs:** Inquire about all 7 schools (Business, Technology, Arts & Design, Architecture, Law, Liberal Arts, Sciences), B.Tech CSE, MBA, BBA, B.Des, and merit scholarships up to 50%.\n- **360° Virtual Campus Tour:** Experience interactive 360° views of Vithal Gandhi Central Library, Bloomberg Finance Lab, AI & Robotics Studio, "The League" Sports Arena, and Hostels.\n- **Live Weather & Web Search:** Ask real-time questions, current global events, and instant satellite weather for Hyderabad or anywhere in the world.\n- **Campus Navigation & GPS:** View real-time coordinates, walking directions, and OpenStreetMap / Google Maps routes across Woxsen's 200-acre campus.\n- **Advisory Appointment Booking:** Schedule sessions with faculty or admissions with instant **Google Calendar** sync and downloadable **.ics** files.\n- **Document Analysis & Summarization:** Attach syllabus PDFs or lecture notes via the paperclip button for instant AI extraction.\n- **Voice Assistant:** Click the microphone to speak, or toggle **Voice On** in the top bar for natural speech responses!\n\n*What would you like to explore or ask today?*`,
   steps: [
-    { agent: 'Supervisor Agent', action: 'Initialization', details: 'All specialized campus agents & tools active.' }
+    { agent: 'Supervisor Agent', action: 'Initialization', details: 'Woxsen University knowledge base & general AI tools active.' }
   ]
 };
 
 export default function App() {
   // Theme state
-  const [theme, setTheme] = useState(() => localStorage.getItem('mdx_theme') || 'dark');
+  const [theme, setTheme] = useState(() => localStorage.getItem('woxsen_theme') || localStorage.getItem('mdx_theme') || 'dark');
 
   // AI & Voice configuration
-  const [activeProvider, setActiveProvider] = useState(() => localStorage.getItem('mdx_provider') || 'hybrid');
-  const [userApiKey, setUserApiKey] = useState(() => localStorage.getItem('mdx_api_key') || '');
+  const [activeProvider, setActiveProvider] = useState(() => localStorage.getItem('woxsen_provider') || localStorage.getItem('mdx_provider') || 'hybrid');
+  const [userApiKey, setUserApiKey] = useState(() => localStorage.getItem('woxsen_api_key') || localStorage.getItem('mdx_api_key') || '');
   const [voiceSettings, setVoiceSettings] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('mdx_voice_settings')) || { autoSpeak: false, voiceURI: '', rate: 1.0 };
+      return JSON.parse(localStorage.getItem('woxsen_voice_settings') || localStorage.getItem('mdx_voice_settings')) || { autoSpeak: false, voiceURI: '', rate: 1.0 };
     } catch (e) {
       return { autoSpeak: false, voiceURI: '', rate: 1.0 };
     }
@@ -56,6 +57,8 @@ export default function App() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isEmailDrafterOpen, setIsEmailDrafterOpen] = useState(false);
   const [isStudyPlannerOpen, setIsStudyPlannerOpen] = useState(false);
+  const [isVirtualTourOpen, setIsVirtualTourOpen] = useState(false);
+  const [tourLocation, setTourLocation] = useState('library');
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const wsRef = useRef(null);
@@ -64,20 +67,20 @@ export default function App() {
   // Apply theme to document element
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('mdx_theme', theme);
+    localStorage.setItem('woxsen_theme', theme);
   }, [theme]);
 
   // Save settings
   useEffect(() => {
-    localStorage.setItem('mdx_provider', activeProvider);
+    localStorage.setItem('woxsen_provider', activeProvider);
   }, [activeProvider]);
 
   useEffect(() => {
-    localStorage.setItem('mdx_api_key', userApiKey);
+    localStorage.setItem('woxsen_api_key', userApiKey);
   }, [userApiKey]);
 
   useEffect(() => {
-    localStorage.setItem('mdx_voice_settings', JSON.stringify(voiceSettings));
+    localStorage.setItem('woxsen_voice_settings', JSON.stringify(voiceSettings));
     setTtsEnabled(voiceSettings.autoSpeak || false);
   }, [voiceSettings]);
 
@@ -99,7 +102,7 @@ export default function App() {
       .then(data => {
         if (data.success) {
           setSystemStatus(data);
-          if (data.llm?.activeProvider && !localStorage.getItem('mdx_provider')) {
+          if (data.llm?.activeProvider && !localStorage.getItem('woxsen_provider') && !localStorage.getItem('mdx_provider')) {
             setActiveProvider(data.llm.activeProvider);
           }
         }
@@ -397,13 +400,16 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `mdx-chat-export-${new Date().toISOString().slice(0, 10)}.txt`;
+    a.download = `woxsen-chat-export-${new Date().toISOString().slice(0, 10)}.txt`;
     a.click();
     URL.revokeObjectURL(url);
   };
 
-  const handleOpenVirtualTour = () => {
-    window.open('https://app.lapentor.com/sphere/mdx-mru-virtual-tour', '_blank');
+  const handleOpenVirtualTour = (locId) => {
+    if (typeof locId === 'string' && locId) {
+      setTourLocation(locId);
+    }
+    setIsVirtualTourOpen(true);
   };
 
   // Current active conversation title
@@ -516,6 +522,12 @@ export default function App() {
         voiceSettings={voiceSettings}
         setVoiceSettings={setVoiceSettings}
         availableVoices={availableVoices}
+      />
+
+      <VirtualTourModal
+        isOpen={isVirtualTourOpen}
+        onClose={() => setIsVirtualTourOpen(false)}
+        initialLocation={tourLocation}
       />
     </div>
   );

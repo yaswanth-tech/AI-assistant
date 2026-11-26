@@ -1,0 +1,38 @@
+{
+  "library": {
+    "originalUrl": "https://woxsen.edu.in/uploads/L20241112111757.webp",
+    "localFile": "/resources/woxsen-library.webp"
+  },
+  "bloomberg": {
+    "originalUrl": "https://woxsen.edu.in/uploads/L20241112111757.webp",
+    "localFile": "/resources/woxsen-bloomberg.webp"
+  },
+  "robotics": {
+    "originalUrl": "https://woxsen.edu.in/uploads/L20241112111757.webp",
+    "localFile": "/resources/woxsen-robotics.webp"
+  },
+  "sports": {
+    "originalUrl": "https://woxsen.edu.in/uploads/L20241112111757.webp",
+    "localFile": "/resources/woxsen-sports.webp"
+  },
+  "trade_tower": {
+    "originalUrl": "https://woxsen.edu.in/uploads/L20241112111757.webp",
+    "localFile": "/resources/woxsen-trade_tower.webp"
+  },
+  "classrooms": {
+    "originalUrl": "https://woxsen.edu.in/uploads/L20241112111757.webp",
+    "localFile": "/resources/woxsen-classrooms.webp"
+  },
+  "housing": {
+    "originalUrl": "https://woxsen.edu.in/uploads/L20241112111757.webp",
+    "localFile": "/resources/woxsen-housing.webp"
+  },
+  "dining": {
+    "originalUrl": "https://woxsen.edu.in/uploads/L20241112111757.webp",
+    "localFile": "/resources/woxsen-dining.webp"
+  },
+  "main_banner": {
+    "originalUrl": "https://woxsen.edu.in/assets/images/main-banner.webp",
+    "localFile": "/resources/woxsen-campus-banner.webp"
+  }
+}
