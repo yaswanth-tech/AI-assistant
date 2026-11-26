@@ -82,10 +82,24 @@ The assistant dynamically executes tools to generate rich interactive widgets:
 - **Markdown & Code Highlighting**: Syntax-highlighted code blocks with one-click copy buttons and GFM tables.
 - **Mobile Responsive Drawer**: Fully optimized for mobile screens, tablets, and desktop displays.
 
-### 9. 🧭 360° Interactive Virtual Campus Tour
-- **Authentic Woxsen High-Resolution Imagery**: Built using genuine campus photos directly extracted from Woxsen University's official web domain (`https://woxsen.edu.in`), stored locally under `client/public/resources/`.
-- **8 Core Campus Facility Zones**:
-  1. *Vithal Gandhi Central Library* (70,000+ sq. ft., RFID automated kiosks, 2M+ e-resources)
+### 9. 🧭 360° WebGL Spherical Virtual Campus Tour (Three.js Engine)
+- **True 360° Spherical Navigation (Right, Left, Up, Down)**: Built with **Three.js** WebGL rendering over an inverted spherical projection mesh:
+  - **Pan Right & Left**: 360° continuous horizontal yaw orbit with smooth wrapping.
+  - **Pan Up & Down**: Full vertical pitch (-85° to +85°) to inspect ceilings, skylights, floors, and grounds.
+  - **Inertia & Physics Damping**: Natural velocity decay (`velLon`, `velLat`) providing the silky-smooth feel of Lapentor / Matterport.
+  - **Optical FOV Zoom**: Smooth camera lens zoom from 35° telephoto to 95° wide-angle via mouse wheel, trackpad pinch, or toolbar controls.
+  - **Woxsen Nadir Ground Seal**: Professional circular crest at the -90° floor nadir.
+- **Dynamic 3D Spherical Hotspots**:
+  - Hotspots are mapped to physical spherical coordinates `(yaw, pitch)` in degrees.
+  - Projected into 2D viewport coordinates using `Vector3.project(camera)` with automatic back-face culling.
+  - Pulsing glowing markers with hover elevation and instant warp transition animations.
+- **Live Compass & Heading Radar**:
+  - Rotating compass dial synced to the camera's real-time bearing (`0° N`, `90° E`, `180° S`, `270° W`).
+  - Radar viewing cone on the 200-acre master plan schematic that mirrors the camera angle in real time.
+- **Gyroscope VR Motion Mode**: Mobile orientation sensor integration allowing users to look around the campus by moving their smartphone or tablet.
+- **Spatial Audio Chimes**: Gentle multi-frequency Web Audio API room arrival synthesis on facility changes.
+- **8 Authentic Woxsen Campus Zones**:
+  1. *Vithal Gandhi Central Library* (70,000+ sq. ft., RFID kiosks, 2M+ digital resources)
   2. *Bloomberg Finance Lab* (South Asia's premier lab with 20 live Bloomberg Terminals)
   3. *AI & Robotics Studio* (Industry 4.0 prototyping, humanoid robotics, 3D printing, AR/VR)
   4. *"The League" Sports Arena* (60-acre ICC cricket stadium, FIFA football pitch, 8 tennis courts, Olympic pool)
@@ -93,10 +107,6 @@ The assistant dynamically executes tools to generate rich interactive widgets:
   6. *Student Residences & Hostels* (Air-conditioned en-suite single/twin rooms with biometric security)
   7. *Multi-Cuisine Dining & Cafeteria* (FSSAI A+ certified multi-level food pavilion)
   8. *Trade Tower Startup Incubator* (Venture acceleration hub with seed grants and investor pitch days)
-- **Interactive Panoramic Controls**: Click-and-drag mouse and touch panning, smooth inertia, auto-rotation toggle (cinematic 360° view), zoom controls (+/-), and fullscreen mode.
-- **Teleportation Hotspots**: Pulsing interactive markers situated inside each scene allow seamless teleportation to connected campus buildings.
-- **Campus Radar Mini-Map**: 200-acre master plan radar overlay with active position pins and quick jumping.
-- **Direct Real-World Actions**: One-click Google Maps GPS navigation to exact coordinates and official Woxsen digital walkthrough links (`https://woxsen.edu.in/campus-life/`).
 
 ---
 
